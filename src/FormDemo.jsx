@@ -1,7 +1,8 @@
 import { useState } from "react";
 import TextField from "@mui/material/TextField";
-import { Stack, Slider } from "@mui/material";
+import { Stack, Slider, Box } from "@mui/material";
 import { VolumeDown, VolumeUp } from "@mui/icons-material";
+import NavBar from "./NavBar";
 
 export default function FormDemo() {
   const [name, setName] = useState("");
@@ -13,7 +14,8 @@ export default function FormDemo() {
     setName(e.target.value);
   };
   return (
-    <div>
+    <Box sx={{ border: "solid 2px blue", p: 2 }}>
+      <NavBar />
       <h1>Name is {name}</h1>
       <TextField
         id="filled-basic"
@@ -29,6 +31,6 @@ export default function FormDemo() {
         <Slider aria-label="Volume" value={volume} onChange={updateVolume} />
         <VolumeUp />
       </Stack>
-    </div>
+    </Box>
   );
 }
